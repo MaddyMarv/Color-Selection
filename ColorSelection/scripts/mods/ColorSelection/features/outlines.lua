@@ -123,7 +123,7 @@ mod:hook_safe("OutlineSystem", "update", function(self)
 	if self._total_num_outlines == 0 then
 		return
 	end
-	if not self._visible then
+	if self._visible == false then
 		return
 	end
 
