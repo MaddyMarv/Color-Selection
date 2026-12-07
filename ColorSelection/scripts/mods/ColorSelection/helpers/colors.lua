@@ -209,6 +209,7 @@ local function get_class_color(player)
 			or archetype == "broker"
 			or archetype == "adamant"
 			or archetype == "cryptic"
+			or archetype == "dauntless"
 		then
 			return get_color(archetype)
 		end

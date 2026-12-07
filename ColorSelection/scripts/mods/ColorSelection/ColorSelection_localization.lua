@@ -180,6 +180,9 @@ local loc = {
 	button_cryptic = {
 		en = "Skit",
 	},
+	button_dauntless = {
+		en = "Daun",
+	},
 
 	label_red = {
 		en = "Red",
@@ -432,6 +435,22 @@ local loc = {
 	cryptic_b = {
 		en = "Blue",
 	},
+
+	dauntless = {
+		en = "Dauntless Color",
+	},
+	dauntless_preset = {
+		en = "Color Preset",
+	},
+	dauntless_r = {
+		en = "Red",
+	},
+	dauntless_g = {
+		en = "Green",
+	},
+	dauntless_b = {
+		en = "Blue",
+	},
 }
 
 local default_slot_colors = {
@@ -463,6 +482,7 @@ local default_class_colors = {
 	broker = { r = 217, g = 104, b = 41 },
 	adamant = { r = 138, g = 43, b = 226 },
 	cryptic = { r = 32, g = 178, b = 170 },
+	dauntless = { r = 255, g = 105, b = 180 },
 }
 
 for class_name, c in pairs(default_class_colors) do

@@ -158,6 +158,7 @@ function mod.get_default_color_value(prefix, component)
 		broker = { r = 217, g = 104, b = 41 },
 		adamant = { r = 138, g = 43, b = 226 },
 		cryptic = { r = 32, g = 178, b = 170 },
+		dauntless = { r = 255, g = 105, b = 180 },
 	}
 
 	local color_data = defaults[prefix]

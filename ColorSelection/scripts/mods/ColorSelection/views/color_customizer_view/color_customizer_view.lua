@@ -203,7 +203,7 @@ function ColorCustomizerView:_setup_widgets()
 		bot_button.content.hotspot.pressed_callback = callback(self, "_on_slot_button_pressed", "bot")
 	end
 
-	local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic" }
+	local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic", "dauntless" }
 	for _, class_name in ipairs(classes) do
 		local btn = widgets_by_name[class_name .. "_button"]
 		if btn and btn.content and btn.content.hotspot then
@@ -952,7 +952,7 @@ function ColorCustomizerView:_update_slot_button_colors()
 		bot_button.dirty = true
 	end
 
-	local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic" }
+	local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic", "dauntless" }
 	for _, class_name in ipairs(classes) do
 		local class_button = widgets_by_name[class_name .. "_button"]
 		if class_button and class_button.style and class_button.style.color_swatch then
@@ -1311,6 +1311,7 @@ function ColorCustomizerView:_on_reset_pressed()
 				broker = { r = 217, g = 104, b = 41 },
 				adamant = { r = 138, g = 43, b = 226 },
 				cryptic = { r = 32, g = 178, b = 170 },
+				dauntless = { r = 255, g = 105, b = 180 },
 			}
 			local c = default_class_colors[slot]
 			if c then
@@ -1417,6 +1418,7 @@ function ColorCustomizerView:_on_reset_all_slots_pressed()
 		broker = { r = 217, g = 104, b = 41 },
 		adamant = { r = 138, g = 43, b = 226 },
 		cryptic = { r = 32, g = 178, b = 170 },
+		dauntless = { r = 255, g = 105, b = 180 },
 	}
 	for class_name, c in pairs(default_class_colors) do
 		mod:set(class_name, { 255, c.r, c.g, c.b })

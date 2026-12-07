@@ -28,6 +28,7 @@ local default_class_colors = {
 	broker = { r = 217, g = 104, b = 41 },
 	adamant = { r = 138, g = 43, b = 226 },
 	cryptic = { r = 32, g = 178, b = 170 },
+	dauntless = { r = 255, g = 105, b = 180 },
 }
 
 local function class_widgets(class_name)
@@ -154,7 +155,7 @@ widgets[#widgets + 1] = {
 }
 
 local class_sub_widgets = {}
-local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic" }
+local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic", "dauntless" }
 for _, class_name in ipairs(classes) do
 	local cw = class_widgets(class_name)
 	cw.tab = "Colors"

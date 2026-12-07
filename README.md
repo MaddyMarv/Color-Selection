@@ -23,7 +23,7 @@ Requires SlotFix to work properly.
 
 **Colors**
 - Slot Colors (Slot 1 (Local Player), Slot 2, Slot 3, Slot 4, Bot Color)
-- Class Colors (Veteran, Zealot, Psyker, Ogryn, Hive Scum, Arbites, Skitarii)
+- Class Colors (Veteran, Zealot, Psyker, Ogryn, Hive Scum, Arbites, Skitarii, Dauntless)
 
 **Debug**
 - Enable Debug Logging

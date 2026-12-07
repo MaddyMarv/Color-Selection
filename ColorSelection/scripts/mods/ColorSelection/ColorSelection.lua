@@ -434,7 +434,7 @@ mod.on_setting_changed = function(setting_id)
 		end
 		triggers_update = true
 	else
-		local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic" }
+		local classes = { "veteran", "zealot", "psyker", "ogryn", "broker", "adamant", "cryptic", "dauntless" }
 		for _, class_name in ipairs(classes) do
 			if string.find(setting_id, class_name) then
 				triggers_update = true
