@@ -417,6 +417,19 @@ get_player_by_account_id = function(account_id)
 end
 
 Shared.ICON_STYLE_KEYS = ICON_STYLE_KEYS
+local function color_icon_only(text, color)
+	local stripped = text:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
+	if not color then
+		return stripped
+	end
+	local glyph, rest = stripped:match("^([\194-\244][\128-\191]+)( .*)$")
+	if not glyph then
+		return stripped
+	end
+	return string.format("{#color(%d,%d,%d)}", color[2], color[3], color[4]) .. glyph .. "{#reset()}" .. rest
+end
+
+Shared.color_icon_only = color_icon_only
 Shared._get_cached_saved_colors = _get_cached_saved_colors
 Shared._on_player_removed = _on_player_removed
 Shared._player_cache = _player_cache

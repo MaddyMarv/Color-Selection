@@ -2,6 +2,7 @@ local mod = get_mod("ColorSelection")
 local Shared = mod._shared
 
 local ICON_STYLE_KEYS = Shared.ICON_STYLE_KEYS
+local color_icon_only = Shared.color_icon_only
 local _get_player_account_id = Shared._get_player_account_id
 local _get_player_slot = Shared._get_player_slot
 local get_color_for_account_id = Shared.get_color_for_account_id
@@ -112,14 +113,24 @@ local function apply_widget_color(panel)
 	end
 
 	if not color or not should_color_names(is_local) then
+		if
+			text == panel._cs_icon_text
+			and panel._cs_icon_r == (color and color[2])
+			and panel._cs_icon_g == (color and color[3])
+			and panel._cs_icon_b == (color and color[4])
+		then
+			return
+		end
+		local new_text = color_icon_only(text, color)
 		panel._cs_name_text = nil
-		if string.find(text, "{#", 1, true) then
-			local stripped = text:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
-			if text ~= stripped then
-				content.text = stripped
-				widget.dirty = true
-				content.dirty = true
-			end
+		panel._cs_icon_text = new_text
+		panel._cs_icon_r = color and color[2]
+		panel._cs_icon_g = color and color[3]
+		panel._cs_icon_b = color and color[4]
+		if text ~= new_text then
+			content.text = new_text
+			widget.dirty = true
+			content.dirty = true
 		end
 		return
 	end
@@ -244,13 +255,23 @@ mod:hook_safe("HudElementTeamPlayerPanelHub", "update", function(self)
 			end
 
 			if not color or not should_color_names(is_local) then
+				if
+					text == self._cs_icon_text
+					and self._cs_icon_r == (color and color[2])
+					and self._cs_icon_g == (color and color[3])
+					and self._cs_icon_b == (color and color[4])
+				then
+					return
+				end
+				local new_text = color_icon_only(text, color)
 				self._cs_name_text = nil
-				if string.find(text, "{#", 1, true) then
-					local stripped = text:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
-					if text ~= stripped then
-						content.text = stripped
-						widget.dirty = true
-					end
+				self._cs_icon_text = new_text
+				self._cs_icon_r = color and color[2]
+				self._cs_icon_g = color and color[3]
+				self._cs_icon_b = color and color[4]
+				if text ~= new_text then
+					content.text = new_text
+					widget.dirty = true
 				end
 				return
 			end

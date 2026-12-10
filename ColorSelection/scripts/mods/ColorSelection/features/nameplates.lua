@@ -9,6 +9,7 @@ local get_color_for_account_id = Shared.get_color_for_account_id
 local is_in_non_mission_context = Shared.is_in_non_mission_context
 local pcall_safe = Shared.pcall_safe
 local should_color_names = Shared.should_color_names
+local color_icon_only = Shared.color_icon_only
 
 local function apply_nameplate_color(marker)
 	if not marker or not marker.widget or not mod:is_enabled() then
@@ -175,11 +176,16 @@ local function apply_nameplate_color(marker)
 
 	if content.header_text and type(content.header_text) == "string" then
 		if not color_names then
-			local stripped_header = content.header_text:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
-			if content.header_text ~= stripped_header then
-				content.header_text = stripped_header
+			local icon_header
+			if is_companion then
+				icon_header = content.header_text:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
+			else
+				icon_header = color_icon_only(content.header_text, color)
+			end
+			if content.header_text ~= icon_header then
+				content.header_text = icon_header
 				marker._cs_last_header = nil
-				marker._cs_colored_header = stripped_header
+				marker._cs_colored_header = icon_header
 				changed = true
 			end
 		else
