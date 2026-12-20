@@ -18,7 +18,8 @@ local function apply_color_to_name_only(text, color)
 
 	local c = color
 	local target_color_tag = string.format("{#color(%d,%d,%d)}", c[2], c[3], c[4])
-	local stripped_text = text:gsub("^{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}$", "")
+	local glyph, rest = text:match("^{#color%([^%)]*%)}([\194-\244][\128-\191]+){#reset%(%)}(.*)$")
+	local stripped_text = glyph and (glyph .. rest) or text:gsub("^{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}$", "")
 
 	return target_color_tag .. stripped_text .. "{#reset()}"
 end
@@ -112,7 +113,11 @@ local function apply_widget_color(panel)
 		return
 	end
 
-	if not color or not should_color_names(is_local) then
+	if
+		not color
+		or not should_color_names(is_local)
+		or (not settings.color_bot_names and (not account_id or account_id == ""))
+	then
 		if
 			text == panel._cs_icon_text
 			and panel._cs_icon_r == (color and color[2])

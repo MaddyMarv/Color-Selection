@@ -59,7 +59,7 @@ local loc = {
 		en = "Color Bot Names",
 	},
 	color_bot_names_tooltip = {
-		en = "Colors bot names on nameplates, not just their class icon.",
+		en = "Colors bot names.",
 	},
 	color_local_inside_mission = {
 		en = "Color Own Name Inside Missions",
