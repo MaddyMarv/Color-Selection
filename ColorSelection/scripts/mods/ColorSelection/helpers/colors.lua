@@ -24,6 +24,7 @@ end
 local FLAG_SETTINGS = {
 	"force_local_slot_1",
 	"color_bots",
+	"color_bot_names",
 	"color_by_class",
 	"color_names",
 	"color_local_inside_mission",
@@ -417,8 +418,16 @@ get_player_by_account_id = function(account_id)
 end
 
 Shared.ICON_STYLE_KEYS = ICON_STYLE_KEYS
+local function strip_own_color(text)
+	local tag_end = text:match("^{#color%([^%)]*%)}()")
+	if not tag_end then
+		return text
+	end
+	return (text:sub(tag_end):gsub("{#reset%(%)}", "", 1))
+end
+
 local function color_icon_only(text, color)
-	local stripped = text:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
+	local stripped = strip_own_color(text)
 	if not color then
 		return stripped
 	end
@@ -430,6 +439,7 @@ local function color_icon_only(text, color)
 end
 
 Shared.color_icon_only = color_icon_only
+Shared.strip_own_color = strip_own_color
 Shared._get_cached_saved_colors = _get_cached_saved_colors
 Shared._on_player_removed = _on_player_removed
 Shared._player_cache = _player_cache

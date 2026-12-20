@@ -55,6 +55,12 @@ local loc = {
 	color_bots_tooltip = {
 		en = "When enabled, bots will use the color specified below. When disabled, they will use the default game color.",
 	},
+	color_bot_names = {
+		en = "Color Bot Names",
+	},
+	color_bot_names_tooltip = {
+		en = "Colors bot names on nameplates, not just their class icon.",
+	},
 	color_local_inside_mission = {
 		en = "Color Own Name Inside Missions",
 	},

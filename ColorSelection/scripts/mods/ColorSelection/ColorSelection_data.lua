@@ -92,6 +92,13 @@ local widgets = {
 				tooltip = "color_bots_tooltip",
 			},
 			{
+				setting_id = "color_bot_names",
+				type = "checkbox",
+				default_value = false,
+				title = "color_bot_names",
+				tooltip = "color_bot_names_tooltip",
+			},
+			{
 				setting_id = "color_local_inside_mission",
 				type = "checkbox",
 				default_value = true,

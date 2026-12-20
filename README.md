@@ -15,6 +15,7 @@ Requires SlotFix to work properly.
 - Color Player Outlines
 - Color Cyber-Mastiff Outlines
 - Color Bots
+- Color Bot Names
 - Color Own Name Inside Missions
 - Color Other Names Inside Missions
 - Color Own Name Outside Missions

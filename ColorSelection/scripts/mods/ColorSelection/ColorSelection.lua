@@ -421,6 +421,7 @@ mod.on_setting_changed = function(setting_id)
 		triggers_update = true
 	elseif
 		setting_id == "color_bots"
+		or setting_id == "color_bot_names"
 		or setting_id == "color_by_class"
 		or setting_id == "color_local_outside_mission"
 		or setting_id == "color_custom_outside_mission"

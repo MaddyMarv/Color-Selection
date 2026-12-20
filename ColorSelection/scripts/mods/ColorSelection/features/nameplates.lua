@@ -8,8 +8,10 @@ local _get_player_slot = Shared._get_player_slot
 local get_color_for_account_id = Shared.get_color_for_account_id
 local is_in_non_mission_context = Shared.is_in_non_mission_context
 local pcall_safe = Shared.pcall_safe
+local settings = Shared.settings
 local should_color_names = Shared.should_color_names
 local color_icon_only = Shared.color_icon_only
+local strip_own_color = Shared.strip_own_color
 
 local function apply_nameplate_color(marker)
 	if not marker or not marker.widget or not mod:is_enabled() then
@@ -49,7 +51,7 @@ local function apply_nameplate_color(marker)
 					title_part = ""
 				end
 
-				local stripped_name = name_part:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
+				local stripped_name = strip_own_color(name_part)
 
 				local new_header = stripped_name
 				if title_part and title_part ~= "" then
@@ -98,7 +100,7 @@ local function apply_nameplate_color(marker)
 					title_part = ""
 				end
 
-				local stripped_name = name_part:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
+				local stripped_name = strip_own_color(name_part)
 
 				local new_header = stripped_name
 				if title_part and title_part ~= "" then
@@ -136,6 +138,7 @@ local function apply_nameplate_color(marker)
 	end
 
 	local color_names = should_color_names(is_local_player)
+		and (settings.color_bot_names or (account_id and account_id ~= ""))
 
 	if
 		marker._cs_r == color[2]
@@ -220,7 +223,7 @@ local function apply_nameplate_color(marker)
 					title_part = ""
 				end
 
-				local clean_name_part = name_part:gsub("{#color%([^%)]*%)}", ""):gsub("{#reset%(%)}", "")
+				local clean_name_part = strip_own_color(name_part)
 				local name_start, name_end = nil, nil
 				if player_name ~= "" then
 					name_start, name_end = clean_name_part:find(player_name, 1, true)
